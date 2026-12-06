@@ -99,6 +99,7 @@
     app.appendChild(grid);
 
     app.appendChild(h('div', { class: 'foot' }, [
+      h('button', { class: 'btn', text: 'Historik', onclick: function () { history(null); } }),
       h('button', { class: 'btn sec', text: 'Kopiera resultat', onclick: exportView }),
       h('button', { class: 'btn ghost', text: 'Nollställ', onclick: resetAll })
     ]));
@@ -144,11 +145,12 @@
     var vsMix = mine.filter(function (a) { return a.v === 'mix'; });
     if (vsMix.length) body.lastChild.appendChild(h('span', { class: 's ' + cls(pct(vsMix[vsMix.length - 1])), text: pct(vsMix[vsMix.length - 1]) + ' %' }));
     if (mine.length) {
-      var hist = mine.slice(-6).reverse().map(function (a) {
+      var hist = mine.slice(-3).reverse().map(function (a) {
         var vn = a.v === 'mix' ? 'Blandat' : (s.varianter[a.v] ? s.varianter[a.v].namn : '?');
         return fmtDate(a.t) + ' ' + vn + ' ' + a.c + '/' + a.n;
       });
       body.appendChild(h('div', { class: 'hist' }, [h('b', { text: 'Senaste: ' }), hist.join('  ·  ')]));
+      body.appendChild(h('button', { class: 'btn sec', style: 'margin-top:12px', text: 'Hela historiken i ' + s.namn, onclick: function () { history(s.id); } }));
     }
     card.appendChild(body);
     return card;
@@ -247,6 +249,68 @@
     }
   }
 
+  /* ---------- historik ---------- */
+  function fmtDay(t) {
+    return new Date(t).toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function fmtTime(t) {
+    var d = new Date(t);
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function history(filter) {
+    window.scrollTo(0, 0);
+    var att = load().attempts;
+    app.innerHTML = '';
+    app.appendChild(h('div', { class: 'top' }, [
+      h('button', { class: 'btn ghost', text: 'Tillbaka', onclick: home }),
+      h('span', { class: 'qcount', text: att.length + ' försök totalt' })
+    ]));
+    app.appendChild(h('h1', { text: 'Historik' }));
+    app.appendChild(h('p', { class: 'sub', text: 'Varje genomfört quiz med dag, tid och resultat. Nyast överst.' }));
+
+    var chips = h('div', { class: 'row', style: 'margin-bottom:14px' });
+    chips.appendChild(h('button', { class: 'btn ' + (filter === null ? '' : 'sec'), text: 'Alla', onclick: function () { history(null); } }));
+    SUBJECTS.forEach(function (s) {
+      var n = forSubject(att, s.id).length;
+      if (!n) return;
+      chips.appendChild(h('button', { class: 'btn ' + (filter === s.id ? '' : 'sec'), text: s.ikon + ' ' + s.namn + ' (' + n + ')', onclick: function () { history(s.id); } }));
+    });
+    app.appendChild(chips);
+
+    var list = att.filter(function (a) { return filter === null || a.s === filter; }).slice().reverse();
+    if (!list.length) {
+      app.appendChild(h('p', { class: 'note', text: 'Inga försök ännu.' }));
+      return;
+    }
+    if (filter !== null) {
+      var all = list.map(pct).reverse();
+      app.appendChild(h('div', { class: 'summary' }, [
+        h('div', { class: 'stat' }, [h('b', { text: String(list.length) }), h('span', { text: 'försök' })]),
+        h('div', { class: 'stat' }, [h('b', { text: Math.round(all.reduce(function (a, b) { return a + b; }, 0) / all.length) + ' %' }), h('span', { text: 'snitt alla' })]),
+        h('div', { class: 'stat' }, [h('b', { text: Math.max.apply(null, all) + ' %' }), h('span', { text: 'bästa' })])
+      ]));
+    }
+    var day = null, box = null;
+    list.forEach(function (a) {
+      var d = fmtDay(a.t);
+      if (d !== day) {
+        day = d;
+        app.appendChild(h('h2', { text: d.charAt(0).toUpperCase() + d.slice(1), style: 'font-size:16px;margin:16px 0 8px;color:var(--mute)' }));
+        box = h('div', { class: 'grid', style: 'gap:8px' });
+        app.appendChild(box);
+      }
+      var s = DATA[a.s];
+      var vn = a.v === 'mix' ? 'Blandat' : (s && s.varianter[a.v] ? s.varianter[a.v].namn : '?');
+      var p = pct(a);
+      box.appendChild(h('div', { class: 'card', style: 'padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center' }, [
+        h('div', { class: 'name', style: 'font-size:16px', text: (s ? s.ikon + ' ' + s.namn : a.s) }),
+        h('div', { class: 'pct ' + cls(p), text: p + ' %' }),
+        h('div', { class: 'meta', text: fmtTime(a.t) + ' · ' + vn }),
+        h('div', { class: 'meta', style: 'text-align:right', text: a.c + ' av ' + a.n + ' rätt' })
+      ]));
+    });
+  }
+
   /* ---------- export / nollställ ---------- */
   function exportView() {
     var att = load().attempts;
@@ -259,7 +323,7 @@
     lines.push('', 'Alla försök (datum, ämne, variant, rätt/antal):');
     att.forEach(function (a) {
       var s = DATA[a.s];
-      var d = new Date(a.t).toLocaleDateString('sv-SE');
+      var d = new Date(a.t).toLocaleDateString('sv-SE') + ' ' + fmtTime(a.t);
       lines.push(d + ' ' + (s ? s.namn : a.s) + ' ' + (a.v === 'mix' ? 'Blandat' : (s && s.varianter[a.v] ? s.varianter[a.v].namn : a.v)) + ' ' + a.c + '/' + a.n);
     });
     var text = lines.join('\n');
