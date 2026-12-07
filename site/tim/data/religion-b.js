@@ -1,0 +1,165 @@
+/* Religionskunskap, Del 5–16 */
+(function () {
+  var S = window.QUIZDATA.religion;
+  S.varianter.forEach(function (v) { if (!v.niva) v.niva = 'E'; });
+  var R1 = "Amina är muslim och fastar under ramadan. Hon äter inte och dricker inte från gryning till solnedgång. Varje kväll bryter familjen fastan tillsammans. Hon säger att fastan hjälper henne att känna tacksamhet och att tänka på dem som har det svårt.";
+  var R2 = "Erik är ateist. Han tror inte att det finns någon gud, men han tycker att människor ska vara snälla mot varandra. Hans kompis Lina är agnostiker. Hon säger att hon inte vet om det finns en gud eller inte.";
+  var R3 = "Ett sjukhus har bara ett organ att ge. Två patienter behöver det. Den ena är en ung förälder, den andra är en äldre person som har lång väntetid. Läkarna måste välja vem som ska få organet.";
+  var R4 = "En klass diskuterar om skolan ska ha en gemensam samling med julsånger. Några elever vill att alla ska vara med. Andra tycker att samlingen inte ska ha religiöst innehåll eftersom alla elever inte är kristna.";
+  S.varianter.push(
+    { namn: 'Högtider och symboler', beskr: 'Högtider och symboler i judendom, kristendom, islam, hinduism och buddhism', niva: 'E', f: [
+      ['Vilken högtid firar judar till minne av uttåget ur Egypten?', 'Pesach', 'Hanukka', 'Jom Kippur', 'Rosh Hashana', 'Pesach firas på våren.'],
+      ['Vilken är judarnas försoningsdag?', 'Jom Kippur', 'Pesach', 'Purim', 'Sukkot', 'En allvarlig dag med fasta och bön.'],
+      ['Vilken högtid firar kristna till minne av Jesu födelse?', 'Jul', 'Påsk', 'Pingst', 'Advent', 'Jul firas 25 december.'],
+      ['Vad firas under pingst i kristendomen?', 'Att den helige anden kom över lärjungarna', 'Att Jesus föddes i Betlehem för länge sedan', 'Att Jesus dog på korset en fredag på våren', 'Att Maria tog emot ett besök av en ängel', 'Pingst infaller 50 dagar efter påsk.'],
+      ['Vad är ramadan i islam?', 'Månaden då muslimer fastar från gryning till solnedgång', 'Namnet på en stor moské som ligger i Mecka', 'Namnet på en av de fem dagliga bönerna', 'Namnet på en helig bok som läses i moskén', 'Ramadan är den nionde månaden.'],
+      ['Vad kallas festen som avslutar ramadan?', 'Id al-fitr', 'Hajj', 'Diwali', 'Hanukka', 'Familjer firar tillsammans.'],
+      ['Vilken är hinduernas stora ljusfest?', 'Diwali', 'Holi', 'Vesak', 'Pesach', 'Ljusen symboliserar att ljuset segrar över mörkret.'],
+      ['Vilken högtid firar buddhister till minne av Buddhas födelse, upplysning och död?', 'Vesak', 'Diwali', 'Holi', 'Ramadan', 'Firas i maj eller juni.'],
+      ['Vilken symbol är viktig i kristendomen?', 'Korset', 'Davidsstjärnan', 'Halvmånen', 'Dharmahjulet', 'Korset påminner om Jesu död.'],
+      ['Vilken symbol är viktig i judendomen?', 'Davidsstjärnan', 'Korset', 'Halvmånen', 'Lotusblomman', 'Den finns bland annat på Israels flagga.'],
+      ['Vilken symbol används ofta i buddhismen?', 'Dharmahjulet', 'Korset', 'Davidsstjärnan', 'Halvmånen', 'Hjulet symboliserar läran.'],
+      ['Vilken sorts ljusstake använder judar vid Hanukka?', 'En nio-armad stake', 'En kandelaber med fyra armar', 'En ljuslykta', 'En lampa med en lågan', 'Ljus tänds under åtta dagar.']
+    ] },
+    { namn: 'Heliga platser och byggnader', beskr: 'Kyrkor, moskéer, synagogor, tempel och pilgrimsmål', niva: 'E', f: [
+      ['Vad kallas muslimers gudstjänstlokal?', 'Moské', 'Synagoga', 'Kyrka', 'Tempel', 'Moskén har ofta en minaret.'],
+      ['Vad kallas judars gudstjänstlokal?', 'Synagoga', 'Moské', 'Katedral', 'Pagod', 'Där läser man ur Tora.'],
+      ['Vilken stad är viktigast för muslimers pilgrimsfärd?', 'Mecka', 'Jerusalem', 'Rom', 'Varanasi', 'Hajj går till Mecka.'],
+      ['Vad står i mitten av Mecka och är muslimernas bönerikting?', 'Kaba', 'Klagomuren', 'Peterskyrkan', 'Taj Mahal', 'Muslimer ber mot Kaba.'],
+      ['Vilken är en helig stad för judar, kristna och muslimer?', 'Jerusalem', 'Stockholm', 'Athen', 'Tokyo', 'Staden har betydelse för alla tre.'],
+      ['Vad kallas den heliga muren i Jerusalem där judar ber?', 'Klagomuren', 'Kaba', 'Peterskyrkan', 'Tempelberget Rom', 'Muren är en rest av det gamla templet.'],
+      ['Vilken flod är helig för hinduer?', 'Ganges', 'Nilen', 'Jordan', 'Donau', 'Många badar i floden för att rena sig.'],
+      ['Vad kallas ett hinduiskt tempel?', 'Mandir', 'Moské', 'Pagod', 'Synagoga', 'Där finns bilder av gudar.'],
+      ['Vad kallas ett buddhistiskt kloster?', 'Kloster eller tempel där munkar bor', 'Moské där troende samlas till fredagsbön', 'Synagoga där man läser högt ur Tora', 'Katedral där man firar mässa på söndagar', 'Munkar och nunnor mediterar där.'],
+      ['Vilken kyrka är kyrkans centrum för katoliker?', 'Peterskyrkan i Vatikanstaten', 'Uppsala domkyrka i Uppsala i Sverige', 'Notre-Dame i Paris i Frankrike', 'Hagia Sofia i Istanbul i Turkiet', 'Påven bor i Vatikanen.'],
+      ['Vad kallas den prydnadsrika byggnaden i Agra som är ett mausoleum?', 'Taj Mahal', 'Peterskyrkan', 'Kaba', 'Klagomuren', 'Byggdes åt en kejsarinna.'],
+      ['Vilken skriftsamling hör till Svenska kyrkan?', 'Bibeln', 'Koranen', 'Tora', 'Veda', 'Bibeln används i gudstjänster.']
+    ] },
+    { namn: 'Islam, fördjupning', beskr: 'Fem pelare, Koranen, Muhammed, sunni och shia, vardagsliv', niva: 'C', f: [
+      ['Vilka fem pelare finns i islam?', 'Trosbekännelse, bön, allmosor, fasta och pilgrimsfärd', 'Dop, nattvard, bön, fasta och söndagsmässa', 'Karma, återfödelse, meditation, bön och fasta', 'Tora, Talmud, sabbat, fasta och bön i synagogan', 'Pelarna styr vardagen för muslimer.'],
+      ['Vad kallas den muslimska trosbekännelsen?', 'Shahada', 'Zakat', 'Salat', 'Hajj', 'Man bekänner att Gud är en och att Muhammed är hans sändebud.'],
+      ['Hur många gånger om dagen ber muslimer?', 'Fem', 'Tre', 'Sju', 'En', 'Bönen kallas salat.'],
+      ['Vad kallas allmosor i islam?', 'Zakat', 'Hajj', 'Shahada', 'Salat', 'Man ger en del av sin rikedom till behövande.'],
+      ['Vem anser muslimer är Guds siste profet?', 'Muhammed', 'Jesus', 'Mose', 'Abraham', 'Muhammed tog emot Koranen enligt islam.'],
+      ['Vad är hajj?', 'Pilgrimsfärden till Mecka', 'Bönen fem gånger om dagen', 'Fastan under ramadan', 'Allmosor', 'Alla muslimer som kan bör göra hajj en gång.'],
+      ['Vad är skillnaden mellan sunni och shia?', 'De är två riktningar i islam som skiljer sig om vem som skulle leda efter Muhammed', 'De är två olika religioner med olika heliga böcker', 'De är två språk som används i bönen', 'De är två länder där islam är statsreligion', 'Majoriteten av muslimerna är sunniter.'],
+      ['Vad menas med halal?', 'Det som är tillåtet enligt islam, till exempel viss mat', 'En helig bok som läses under ramadan', 'En högtid som firas efter pilgrimsfärden', 'En bön som muslimer ber på fredagar', 'Haram är det förbjudna.'],
+      ['Vad kallas den som leder bönen i moskén?', 'Imam', 'Rabbin', 'Präst', 'Munk', 'Imamen är ledare i gemenskapen.'],
+      ['Vilket språk är Koranen skriven på?', 'Arabiska', 'Persiska', 'Hebreiska', 'Turkiska', 'Muslimer läser den helst på arabiska.'],
+      ['Vilken dag samlas muslimer extra till bön i moskén?', 'Fredag', 'Söndag', 'Lördag', 'Måndag', 'Fredagsbönen är särskilt viktig.'],
+      ['Varför fastar muslimer under ramadan?', 'För att visa lydnad mot Gud, känna tacksamhet och solidaritet med de fattiga', 'För att gå ner i vikt och må bättre fysiskt', 'För att tävla med varandra om vem som klarar mest', 'För att få mer fritid under månadens långa dagar', 'Se texten.', R1]
+    ] },
+    { namn: 'Hinduism och buddhism, fördjupning', beskr: 'Karma, samsara, nirvana, fyra ädla sanningar, åttafaldiga vägen', niva: 'C', f: [
+      ['Vad menas med karma?', 'Att handlingar får konsekvenser som påverkar framtiden', 'Namnet på en av hinduismens många gudar', 'En högtid som firas på våren i Indien', 'En bön som man ber varje dag vid templet', 'Gott leder till gott.'],
+      ['Vad är samsara?', 'Kretsloppet av död och återfödelse', 'En bön som man ber morgon och kväll', 'En helig bok som innehåller gamla sånger', 'En gud som skyddar hem och familj i hinduismen', 'Man återföds tills man blir fri.'],
+      ['Vad kallas målet att befrias från samsara i hinduismen?', 'Moksha', 'Nirvana', 'Karma', 'Dharma', 'Moksha = befrielse.'],
+      ['Vad kallas målet att befrias från lidande i buddhismen?', 'Nirvana', 'Moksha', 'Karma', 'Hajj', 'Nirvana = frid.'],
+      ['Vem grundade buddhismen?', 'Siddharta Gautama, kallad Buddha', 'Muhammed, som fick uppenbarelser i Mecka', 'Jesus från Nasaret, som undervisade i Galileen', 'Mose, som ledde folket ut ur Egypten', 'Han levde för över 2 500 år sedan.'],
+      ['Vilka tre huvudgudar finns i hinduismen?', 'Brahma, Vishnu och Shiva', 'Zeus, Hera och Apollon', 'Jahve, Jesus och Anden', 'Odin, Tor och Frej', 'Alla uttrycker Brahman.'],
+      ['Vad säger de fyra ädla sanningarna?', 'Livet innebär lidande, lidandet har orsak, kan upphöra och det finns en väg dit', 'Livet är bara glädje och lidandet är en illusion', 'Man ska tillbe en enda gud och följa hans bud', 'Man måste vara rik för att kunna nå frid', 'Grunden i buddhismen.'],
+      ['Vad är den åttafaldiga vägen?', 'En väg med åtta delar som leder bort från lidandet', 'En pilgrimsled med åtta stopp i norra Indien', 'En lista med åtta gudar som man ber till', 'En fest som firas under åtta dagar varje år', 'Handlar om rätt tänkande, handlande och leverne.'],
+      ['Vad kallas kastsystemet?', 'Ett system som delar in människor i grupper efter börd', 'Ett politiskt parti som styr Indien sedan länge', 'En religiös bön som sjungs i templen', 'En skola där barn lär sig heliga skrifter', 'Kastsystemet är förbjudet i Indien men finns kvar i vissa miljöer.'],
+      ['Varför är kon helig för många hinduer?', 'Den symboliserar liv, ömhet och moderskap', 'Den är en gud med tre huvuden och fyra armar', 'Den är farlig och måste därför hållas borta', 'Den bor i templet och tas om hand av prästerna', 'Många hinduer äter inte nötkött.'],
+      ['Vad gör buddhister ofta för att nå insikt?', 'Mediterar', 'Offrar djur', 'Fastar hela månader', 'Deltar i pilgrimsfärd varje år', 'Meditation är centralt.'],
+      ['Vad menas med dharma?', 'Lära och rätt sätt att leva', 'Namnet på en gud som styr över döden', 'Namnet på ett tempel i södra Indien', 'Namnet på en högtid som firas på vintern', 'Dharma används i både hinduism och buddhism.']
+    ] },
+    { namn: 'Kristendomen: riktningar och historia', beskr: 'Katolsk, ortodox, protestantisk, Martin Luther, Svenska kyrkan', niva: 'C', f: [
+      ['Vilka tre huvudriktningar finns i kristendomen?', 'Katolsk, ortodox och protestantisk', 'Sunni, shia och sufi', 'Hinduism, buddhism och sikhism', 'Reformerad, judisk och islamisk', 'Alla tror på Jesus.'],
+      ['Vem ledde den katolska kyrkan?', 'Påven i Rom', 'Rabbinen', 'Imamen', 'Dalai lama', 'Påven bor i Vatikanen.'],
+      ['Vem startade reformationen 1517?', 'Martin Luther', 'Gustav Vasa', 'Muhammed', 'Paulus', 'Han kritiserade kyrkan.'],
+      ['Vilken kyrka blev Sveriges statskyrka efter reformationen?', 'Den lutherska', 'Den katolska', 'Den ortodoxa', 'Den reformerta', 'Svenska kyrkan blev luthersk.'],
+      ['Vilket år blev Svenska kyrkan ett eget trossamfund, skilt från staten?', 'År 2000', 'År 1527', 'År 1809', 'År 1951', 'Därefter blev den ett trossamfund.'],
+      ['Vilka är de fyra evangelierna i Nya testamentet?', 'Matteus, Markus, Lukas och Johannes', 'Moses, Aron, David och Salomo', 'Petrus, Paulus, Judas och Jakob', 'Abraham, Isak, Jakob och Josef', 'De berättar om Jesu liv.'],
+      ['Vad är treenigheten?', 'Tron på Fadern, Sonen och den helige anden som en Gud', 'Tron på tre olika gudar med olika uppgifter', 'Tre kyrkor som hör ihop i en stad', 'Tre böcker som ingår i Nya testamentet', 'Grundläggande lära.'],
+      ['Vad är nattvard?', 'Måltid med bröd och vin till minne av Jesu sista måltid', 'Ett dop där man tas emot i kyrkan', 'En begravning där man tar farväl av en person', 'En vigsel där ett par gifter sig i kyrkan', 'Praktiseras i många kyrkor.'],
+      ['Vad är dop i kristendomen?', 'Ceremoni där en person tas emot i kyrkan med vatten', 'En högtid som firas varje år i juni', 'Ett gästabud som hålls efter gudstjänsten', 'En pilgrimsfärd till en helig plats i Rom', 'Ofta för nyfödda.'],
+      ['Vad är konfirmation?', 'En ceremoni där ungdomar bekräftar sin tro', 'Ett dop som sker när man är nyfödd', 'En vigsel där två personer gifter sig', 'En begravning där man tar farväl av någon', 'Sker ofta i tonåren.'],
+      ['Vilken är den ortodoxa kyrkan stor i?', 'Östeuropa, till exempel Ryssland och Grekland', 'Västeuropa, till exempel Spanien och Portugal', 'Nordamerika, till exempel USA och Kanada', 'Sydamerika, till exempel Brasilien och Chile', 'Skild från katolska kyrkan sedan 1054.'],
+      ['Vad menas med protestant?', 'Kristen som tillhör en kyrka som växte fram ur reformationen', 'Någon som protesterar mot alla kyrkor i landet', 'En munk som bor i ett kloster i bergen', 'En präst som arbetar i kyrkan i Rom', 'Luthersk och reformert är protestantiska.']
+    ] },
+    { namn: 'Livsåskådningar utan gud och religiösa frågor', beskr: 'Ateism, agnosticism, humanism, sekularisering, existentiella frågor', niva: 'C', f: [
+      ['Vad menas med ateism?', 'Att man inte tror att det finns någon gud', 'Att man tror på många olika gudar samtidigt', 'Att man inte vet om det finns någon gud', 'Att man tror på en enda gud som skapat allt', 'Ateist = utan gud.', R2],
+      ['Vad menas med agnosticism?', 'Att man inte vet om det finns en gud', 'Att man tror att en gud finns och skapat världen', 'Att man tror på flera gudar som styr naturen', 'Att man bekämpar religioner och vill förbjuda dem', 'Agnostiker säger att frågan inte går att avgöra.', R2],
+      ['Vad kännetecknar humanismen?', 'En livsåskådning som utgår från människans värde och förnuft', 'En religion som tillber människan som en gud', 'En kyrka som har sina rötter i Italien', 'Ett politiskt parti som bildades på 1900-talet', 'Humanister tror på mänskliga rättigheter.'],
+      ['Vad menas med sekularisering?', 'Att religionens betydelse i samhället minskar', 'Att religionens betydelse i samhället ökar', 'Att fler kyrkor och moskéer byggs i landet', 'Att religion blir förbjuden i skolor och på jobb', 'Sverige är ett av världens mest sekulariserade länder.'],
+      ['Vad menas med existentiella frågor?', 'Stora frågor om livet, döden och meningen', 'Frågor om skatter och hur de ska användas', 'Frågor om kläder och vad som är modernt', 'Frågor om mat och hur man lagar den', 'Exempel: Varför finns vi?'],
+      ['Vad kallas den som tror på en gud?', 'Teist', 'Ateist', 'Agnostiker', 'Humanist', 'Teism = tro på gud.'],
+      ['Vad menas med religionsfrihet?', 'Rätten att välja, byta eller sakna religion', 'Att alla medborgare måste tillhöra en religion', 'Att religion är förbjuden i alla offentliga miljöer', 'Att bara en enda religion får finnas i landet', 'Skyddas i grundlagen.'],
+      ['Vilket påstående om Erik och Lina stämmer?', 'Erik är ateist och Lina är agnostiker', 'Båda är kristna och går i kyrkan varje söndag', 'Båda är agnostiker och vet inte om gud finns', 'Båda är ateister och tror inte på någon gud', 'Se texten.', R2],
+      ['Varför kan en ateist ändå ha moral?', 'Moral kan bygga på empati, förnuft och gemensamma regler', 'Ateister har ingen moral eftersom de saknar tro', 'Moral kommer bara från religion och heliga böcker', 'Moral är oviktigt för alla som inte tror på gud', 'Etik finns oberoende av tro.'],
+      ['Vad menas med en livsåskådning?', 'Ett sätt att se på världen, livet och moral', 'En bok som beskriver hur man ska bete sig', 'En kyrka där människor samlas för att be', 'En helg som firas i många olika länder', 'Religioner och humanism är livsåskådningar.'],
+      ['Vad kallas en religiös ledare i kristendomen som leder en församling?', 'Präst', 'Rabbin', 'Imam', 'Guru', 'Pastor används i frikyrkor.'],
+      ['Varför är dialog mellan olika religioner och livsåskådningar viktig?', 'För att öka förståelsen och minska fördomar', 'För att alla ska komma att tro på samma sak', 'För att bevisa vilken religion som har rätt', 'För att ersätta alla religioner med en enda', 'Respekt för olikheter.']
+    ] },
+    { namn: 'Etiska modeller och dilemman', beskr: 'Konsekvensetik, pliktetik, dygdetik, gyllene regeln', niva: 'C', f: [
+      ['Vilken regel finns i flera religioner och lyder ungefär "gör mot andra som du vill att de gör mot dig"?', 'Gyllene regeln', 'De tio budorden', 'Karma', 'Fem pelare', 'Gyllene regeln återfinns i många traditioner.'],
+      ['Vad menas med konsekvensetik?', 'Handlingar bedöms efter vilka följder de får', 'Handlingar bedöms efter regler och plikter', 'Handlingar bedöms efter karaktär', 'Handlingar bedöms efter vad andra tycker', 'Gör det som ger mest nytta.'],
+      ['Vad menas med pliktetik?', 'Vissa handlingar är rätt eller fel oavsett följderna', 'Följderna av en handling avgör om den är rätt', 'Personens karaktär avgör om handlingen är rätt', 'Känslor i stunden avgör om handlingen är rätt', 'Immanuel Kant är en känd pliktetiker.'],
+      ['Vad menas med dygdetik?', 'Att handla som en god och klok människa skulle göra', 'Att följa alla lagar och regler utan undantag', 'Att räkna ut vilken handling som ger mest nytta', 'Att göra som de flesta människor tycker är bäst', 'Fokuserar på karaktär.'],
+      ['Vilken etisk modell passar bäst: "Jag ljuger inte eftersom det alltid är fel"?', 'Pliktetik', 'Konsekvensetik', 'Dygdetik', 'Egoism', 'Regeln är viktigare än följden.'],
+      ['Vilken etisk modell passar bäst: "Jag ljuger inte för att det skulle skada fler än det hjälper"?', 'Konsekvensetik', 'Pliktetik', 'Dygdetik', 'Ateism', 'Följderna avgör.'],
+      ['Vad är ett etiskt dilemma?', 'En situation där man måste välja mellan två svåra alternativ', 'En lag som kan tolkas på flera olika sätt', 'En religiös regel som alla troende måste följa', 'En tradition som förs vidare mellan generationer', 'Det finns ofta ingen enkel lösning.', R3],
+      ['Vad menas med människovärde?', 'Att alla människor har samma värde oavsett egenskaper', 'Att människor har ett pris som kan beräknas', 'Att bara vuxna människor har ett värde', 'Att värdet beror på hur mycket man tjänar', 'Grundtanke i mänskliga rättigheter.'],
+      ['Vilket argument är konsekvensetiskt i sjukhusfallet?', 'Organet ska gå till den som kan leva längst och göra mest nytta', 'Man bör aldrig välja mellan olika människor', 'Man ska alltid följa köordningen utan undantag', 'Man ska bara fråga vad lagen säger om fallet', 'Se texten.', R3],
+      ['Vilket argument är pliktetiskt i sjukhusfallet?', 'Alla patienter har samma värde, så ordningen ska följa regler', 'Den som kan leva längst ska få organet först', 'Det som ger flest människor glädje ska avgöra', 'Läkaren ska lyssna på sin egen känsla i stunden', 'Se texten.', R3],
+      ['Varför är det bra att diskutera etiska dilemman?', 'För att öva på att se olika perspektiv och motivera sina val', 'För att hitta ett rätt svar som alla håller med om', 'För att slippa göra svåra val i vardagen', 'För att lära sig alla lagar som gäller i landet', 'Argumentation tränar tänkande.'],
+      ['Vad kallas människors uppfattningar om vad som är rätt och fel?', 'Moral', 'Lag', 'Religion', 'Tradition', 'Etik är läran om moral.']
+    ] },
+    { namn: 'Religion i samhället och konflikter', beskr: 'Religionsfrihet, mångfald, konflikter, fundamentalism, dialog', niva: 'A', f: [
+      ['Vad menas med att Sverige är ett religiöst mångfaldigt samhälle?', 'Många olika religioner och livsåskådningar finns bredvid varandra', 'Alla svenskar tillhör samma kyrka och samma tro', 'Religion är förbjuden i alla offentliga miljöer', 'Det finns bara kristna människor i hela landet', 'Samhället präglas av både tro och icke-tro.'],
+      ['Vad menas med fundamentalism?', 'Strikt tolkning av religiösa texter och krav på absolut lydnad', 'Nyfikenhet på andra religioner och deras traditioner', 'Att man helt saknar religiös tro i sitt liv', 'Samtal och samarbete mellan olika religioner', 'Kan leda till konflikter.'],
+      ['Vad menas med religiös extremism?', 'Att använda våld i religionens namn', 'Att be varje dag i hemmet eller i templet', 'Att gå i kyrkan eller moskén en gång i veckan', 'Att fasta under en särskild månad varje år', 'Våld är inte tillåtet i samhället.'],
+      ['Vilket är ett exempel på en religiös konflikt?', 'Konflikten i Nordirland mellan katoliker och protestanter', 'Riksdagsvalet i Sverige som hölls år 2022', 'FN:s bildande efter andra världskriget', 'Franska revolutionen som startade år 1789', 'Religion har ofta kopplats ihop med politik.'],
+      ['Vad kan orsaka konflikter där religion är inblandad?', 'Politik, makt, resurser och identitet tillsammans med religion', 'Bara religionens lära och dess tolkning', 'Bara skillnader i språk mellan grupperna', 'Bara geografiska gränser mellan länderna', 'Orsakerna är sällan enbart religiösa.'],
+      ['Vad är interreligiös dialog?', 'Samtal och samarbete mellan olika religioner', 'En rättegång där en religiös ledare döms', 'Ett politiskt parti som bildats av troende', 'En bön som sägs tillsammans i en kyrka', 'Syftet är förståelse.'],
+      ['Vilket påstående om religionsfrihet stämmer i Sverige?', 'Alla har rätt att tro, byta tro eller sakna tro', 'Man måste tillhöra Svenska kyrkan för att få rösta', 'Religion är förbjuden i alla skolor i landet', 'Bara kristna får ha makt i riksdagen', 'Skyddas i grundlagen.'],
+      ['Vad är skillnaden mellan religiös tradition och tro?', 'Man kan följa traditioner utan att tro, och tvärtom', 'Det är samma sak, man kan inte skilja dem åt', 'Traditioner är alltid farliga för samhället', 'Tro är förbjuden i många länder runt om', 'Många firar jul utan att vara troende.'],
+      ['Vad kan en skola göra för att respektera elevers olika religioner?', 'Ge flexibilitet vid högtider och erbjuda alternativ i skolmat', 'Förbjuda alla religiösa symboler i skolan', 'Tvinga alla elever att delta i samma ritual', 'Ignorera elevernas behov vid religiösa högtider', 'Respekt och saklighet.', R4],
+      ['Vilket argument stödjer en skolsamling utan religiöst innehåll?', 'Alla elever ska känna sig inkluderade oavsett tro', 'Julsånger är roliga och många barn tycker om dem', 'Traditioner ska alltid bevaras utan ändringar', 'Det är billigare att slippa ordna musikprogram', 'Se texten.', R4],
+      ['Vilket argument stödjer att behålla julsånger i skolsamlingen?', 'De är en del av svensk kulturtradition som många uppskattar', 'Religion ska förbjudas helt i alla skolor i landet', 'Alla elever i klassen är kristna och firar jul', 'Det är lag på att man ska sjunga julsånger', 'Se texten.', R4],
+      ['Vad kan man göra för att hitta en kompromiss i fallet med skolsamlingen?', 'Ha en samling med blandat innehåll och möjlighet att välja', 'Förbjuda alla samlingar i skolan under december', 'Tvinga alla elever att delta i julsångerna', 'Låta bara en grupp bestämma hur samlingen ser ut', 'Både tradition och inkludering.', R4]
+    ] },
+    { namn: 'Källor och perspektiv inom religion', beskr: 'Heliga texter, tolkning, olika perspektiv, källkritik', niva: 'A', f: [
+      ['Vad menas med att en text är helig?', 'Att troende ser den som särskilt betydelsefull och ofta som inspirerad av Gud', 'Att den är väldigt gammal och svår att läsa', 'Att den är lång och består av många böcker', 'Att den är skriven av en präst eller en imam', 'Heliga texter styr tro och liv.'],
+      ['Varför kan olika troende tolka samma text olika?', 'Texter kan läsas på flera sätt beroende på tradition och sammanhang', 'De kan inte läsa och förstår därför inte texten', 'De har olika upplagor av texten med olika ord', 'Texterna ändrar sig själva över tid', 'Tolkning påverkas av tid och kultur.'],
+      ['Vad är skillnaden mellan att tolka en text bokstavligt och symboliskt?', 'Bokstavligt följer orden strikt, symboliskt söker en djupare mening', 'Det är samma sak, båda sätten ger alltid samma svar', 'Att läsa bokstavligt är alltid fel enligt alla', 'Att läsa symboliskt är förbjudet enligt alla', 'Olika inriktningar använder olika sätt.'],
+      ['Vad är en bra källa för att veta vad muslimer tror?', 'Muslimska organisationer och lärda samt Koranen', 'Rykten och kommentarer på sociala medier', 'En spelfilm som utspelar sig i Mellanöstern', 'En reklamblänkare som kom med posten', 'Primärkällor och trovärdiga källor.'],
+      ['Varför kan media ge en ensidig bild av religion?', 'Nyheter fokuserar ofta på konflikter och det ovanliga', 'Media berättar alltid hela sanningen utan urval', 'Media undviker helt att skriva om religion', 'Media är alltid positiv till alla religioner', 'Granska källor kritiskt.'],
+      ['Vad menas med en stereotyp?', 'En förenklad bild av en grupp som inte stämmer för alla', 'En sann och noggrann beskrivning av en grupp', 'En lag som gäller för alla människor lika', 'En tradition som förs vidare från äldre till yngre', 'Stereotyper kan leda till fördomar.'],
+      ['Vilken fråga är bra att ställa om en källa som beskriver en religion?', 'Vem skriver, vad är syftet och hur väl stämmer det med andra källor?', 'Hur lång är källan och hur många sidor har den?', 'Hur många bilder finns det i källan?', 'Är källan skriven på svenska eller på engelska?', 'Källkritik.'],
+      ['Vad är skillnaden mellan att beskriva och att värdera en religion?', 'Att beskriva är att säga vad den innehåller, att värdera är att säga om den är bra eller dålig', 'Det är samma sak, man kan använda orden för båda', 'Att värdera är att beskriva något utan åsikter', 'Att beskriva något är förbjudet i skolan', 'I skolan beskriver vi saklig.'],
+      ['Varför är det viktigt att skilja på religionen och enskilda troende?', 'Alla troende tolkar och lever sin tro olika', 'Alla troende gör likadant och lever på samma sätt', 'Religion är ett politiskt parti med en ledare', 'Troende har inga egna åsikter om sin religion', 'Undvik generaliseringar.'],
+      ['Vad kallas en text som tolkar och förklarar en helig bok?', 'En kommentar eller tolkning', 'En lag som styr hur man ska bete sig', 'En saga som berättas för barn på kvällen', 'En dikt som lärs ut på lektionerna', 'Exempel: Talmud i judendomen.'],
+      ['Vilken källa är primärkälla för kristendomen?', 'Bibeln', 'En lärobok om kristendom', 'En tidningsartikel', 'En film om Jesus', 'Primärkälla = den heliga texten.'],
+      ['Vad innebär det att granska en källa utifrån tendens?', 'Att se om avsändaren vill påverka åsikter', 'Att räkna hur många ord som finns i källan', 'Att mäta hur lång källan är i centimeter', 'Att översätta källan till ett annat språk', 'Tendens = snedvridning.']
+    ] },
+    { namn: 'Resonera om tro och samhälle', beskr: 'Argumentera med flera perspektiv, slutsatser och egna ställningstaganden', niva: 'A', f: [
+      ['Vilket är ett argument för att religiösa symboler får bäras i skolan?', 'Religionsfrihet innebär rätt att uttrycka sin tro', 'Alla elever i skolan är religiösa och bär symboler', 'Skolan ska ha en egen religion som alla följer', 'Symboler är bara dekoration och betyder inget alls', 'Rätt att uttrycka tro.'],
+      ['Vilket är ett argument mot religiösa symboler i en särskild situation?', 'Säkerhet eller identifiering kan i vissa fall kräva att något tas av', 'Ingen bryr sig om religiösa symboler i skolan', 'Alla ogillar religion och vill ha bort symbolerna', 'Det är fult och passar inte i klassrummet', 'Avvägningar görs i varje fall.'],
+      ['Varför kan det vara svårt att enas om hur religion ska hanteras i skolan?', 'Elever och föräldrar har olika tro, värderingar och behov', 'Alla elever och föräldrar tycker likadant i frågan', 'Det saknas lagar som reglerar religion i skolan', 'Religion är olagligt och får inte tas upp alls', 'Hänsyn till flera perspektiv.'],
+      ['Hur kan man motivera att skolan ska vara religiöst neutral?', 'Alla elever ska behandlas lika oavsett tro', 'Religion är dåligt och bör hållas utanför skolan', 'Skolan är en kyrka och ska ha gudstjänster', 'Eleverna ska uppmanas att byta tro i skolan', 'Neutralitet ger likabehandling.'],
+      ['Vilket resonemang är nyanserat?', 'Religion kan ge både trygghet och konflikter beroende på sammanhang', 'Religion är alltid bra och leder aldrig till konflikter', 'Religion är alltid dåligt och skapar bara problem', 'Religion har aldrig påverkat någon människa i världen', 'Nyanserat = flera sidor.'],
+      ['Vilket argument handlar om människovärde?', 'Alla människor har lika värde oavsett tro', 'Religion är viktigast och går före allt annat', 'Bara troende människor har ett värde i samhället', 'Pengar och status avgör vilket värde en människa har', 'Grundtanke i många religioner och mänskliga rättigheter.'],
+      ['Varför kan religion ha stor betydelse för en individs identitet?', 'Den kan ge gemenskap, tradition och mening', 'Den ger alltid pengar till dem som tror', 'Den ersätter familjen och vännerna helt', 'Den ger bara regler och förbud utan mening', 'Identitet byggs av många saker.'],
+      ['Vad menas med att religion är en privatsak?', 'Att var och en själv bestämmer över sin tro', 'Att religion är hemlig och inte får nämnas', 'Att ingen får prata om religion i samhället', 'Att religion tillhör staten och styrs av den', 'Men religion har också offentliga delar.'],
+      ['Vad kan en fördel vara med att olika religioner möts i ett samhälle?', 'Man kan lära av varandra och utveckla förståelse', 'Det blir alltid konflikt när religioner möts', 'Alla människor blir lika och tänker på samma sätt', 'Religion försvinner och ersätts av vetenskap', 'Mångfald berikar.'],
+      ['Vilket är ett exempel på en etisk fråga där religioner kan ha olika svar?', 'Hur man ser på fosterhjälp, dödsstraff eller djur', 'Vilken färg himlen har en klar sommardag', 'Vilket år det är enligt den kristna kalendern', 'Hur många invånare ett land har i dag', 'Etiska frågor kan tolkas olika.'],
+      ['Hur kan man lösa meningsskiljaktigheter om religion i en klass?', 'Genom respektfull diskussion där alla får komma till tals', 'Genom att förbjuda frågan i klassrummet', 'Genom att rösta bort den som tycker annorlunda', 'Genom att tysta ned dem som har åsikter', 'Dialog och respekt.'],
+      ['Vad innebär det att göra ett eget ställningstagande?', 'Att komma fram till en åsikt efter att ha vägt olika argument', 'Att tycka precis som alla andra i klassen', 'Att ändra sig så ofta som det går', 'Att aldrig ha någon åsikt i svåra frågor', 'Motivera med argument.']
+    ] },
+    { namn: 'Provträning blandat', beskr: 'Blandade frågor i provets stil', niva: 'A', f: [
+      ['Vad heter islams heliga bok?', 'Koranen', 'Bibeln', 'Tora', 'Veda', 'Muslimer läser den på arabiska.'],
+      ['Vilka är de fem pelarna i islam?', 'Trosbekännelse, bön, allmosor, fasta och pilgrimsfärd', 'Dop, nattvard, bön, fasta, mässa', 'Karma, nirvana, bön, fasta, offer', 'Tora, Talmud, bön, fasta, sabbat', 'Pelarna styr muslimers liv.'],
+      ['Vad firar judar under Pesach?', 'Uttåget ur Egypten', 'Nyåret', 'Templets invigning', 'Mose födelse', 'Pesach firas på våren.'],
+      ['Vad är nirvana?', 'Befrielse från lidande och återfödelse', 'En gud som skyddar de troende i hinduismen', 'En helig bok som innehåller buddhas tal', 'En fest som firas i templet varje vår', 'Målet i buddhismen.'],
+      ['Vilken trio är kristendomens tre huvudriktningar?', 'Katolsk, ortodox och protestantisk', 'Sunni, shia och sufi i islam', 'Hinduism, buddhism och sikhism i Asien', 'Luthersk, judisk och muslimsk i Europa', 'Skiljer sig i lära och organisation.'],
+      ['Vem startade reformationen?', 'Martin Luther', 'Muhammed', 'Buddha', 'Mose', 'Reformationen började 1517.'],
+      ['Vad innebär konsekvensetik?', 'Handlingar bedöms efter följderna', 'Handlingar bedöms efter plikter', 'Handlingar bedöms efter karaktär', 'Handlingar bedöms efter tradition', 'Nyttan avgör.'],
+      ['Vad menas med religionsfrihet?', 'Rätten att tro, byta tro eller sakna tro', 'Att alla medborgare måste tillhöra en religion', 'Att religion är förbjuden i alla offentliga miljöer', 'Att bara en enda religion får finnas i landet', 'Skyddas i grundlagen.'],
+      ['Vad är sekularisering?', 'Att religionens betydelse i samhället minskar', 'Att religionens betydelse i samhället ökar', 'Att religion förbjuds i landets lagar', 'Att nya kyrkor byggs i alla större städer', 'Vanligt i Sverige.'],
+      ['Vad är gyllene regeln?', 'Behandla andra som du själv vill bli behandlad', 'Ge alltid pengar till dem som har det svårt', 'Tro på en enda gud och följa hans bud', 'Följ alltid lagen även när du inte håller med', 'Finns i många religioner.'],
+      ['Vad kallas en judisk gudstjänstlokal?', 'Synagoga', 'Moské', 'Kyrka', 'Tempel', 'Där läser man Tora.'],
+      ['Varför är källkritik viktig när man läser om religion?', 'För att undvika fördomar och felaktiga bilder', 'För att slippa läsa mycket', 'För att bevisa vilken religion som har rätt', 'För att hitta kortare texter', 'Granska avsändare och syfte.']
+    ] }
+  );
+})();
