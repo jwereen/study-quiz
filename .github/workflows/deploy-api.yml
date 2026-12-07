@@ -1,0 +1,73 @@
+name: Deploy quiz-API
+
+# Körs bara när servern ändras på main, eller manuellt från fliken Actions.
+# Kräver tre secrets i repot (Settings -> Secrets and variables -> Actions):
+#   DEPLOY_HOST     VPS:ens IP-adress
+#   DEPLOY_SSH_KEY  privat SSH-nyckel som endast används för den här servern
+#   DEPLOY_USER     (valfri) användare, standard root
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'server/**'
+      - '.github/workflows/deploy-api.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Förbered SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          test -n "$DEPLOY_HOST" || { echo "Secret DEPLOY_HOST saknas"; exit 1; }
+          test -n "$DEPLOY_SSH_KEY" || { echo "Secret DEPLOY_SSH_KEY saknas"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -T 10 -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+
+      - name: Kopiera server/ till VPS
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          U="${DEPLOY_USER:-root}"
+          # tar över ssh: kräver inget extra på servern. Andra användare än root behöver sudo utan lösenord.
+          if [ "$U" = "root" ]; then
+            tar -C server -cz . | ssh -i ~/.ssh/id_deploy "$U@$DEPLOY_HOST" 'mkdir -p /opt/quiz-api && tar -xz -C /opt/quiz-api'
+          else
+            tar -C server -cz . | ssh -i ~/.ssh/id_deploy "$U@$DEPLOY_HOST" 'sudo mkdir -p /opt/quiz-api && sudo tar -xz -C /opt/quiz-api'
+          fi
+
+      - name: Installera och starta
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          U="${DEPLOY_USER:-root}"
+          CMD="PUBLIC_IP=$DEPLOY_HOST bash /opt/quiz-api/bootstrap.sh"
+          [ "$U" != "root" ] && CMD="sudo $CMD"
+          ssh -i ~/.ssh/id_deploy "$U@$DEPLOY_HOST" "$CMD"
+
+      - name: Röktest utifrån
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          H="$(echo "$DEPLOY_HOST" | tr . -).sslip.io"
+          for i in $(seq 1 12); do
+            if curl -fsS "https://$H/health"; then echo; echo "OK: https://$H"; exit 0; fi
+            echo "väntar på certifikat ($i)..."; sleep 10
+          done
+          echo "Röktestet misslyckades"; exit 1

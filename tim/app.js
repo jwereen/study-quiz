@@ -23,10 +23,86 @@
     mem = o;
     try { window.localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* privat läge */ }
   }
+  /* ---------- delad historik via API (valfritt, se config.js) ---------- */
+  var CFG = window.QUIZ_CONFIG || {};
+  var API = String(CFG.api || '').replace(/\/+$/, '');
+  var PERSON = CFG.person || 'tim';
+  var sync = { state: API ? 'idle' : 'local', at: 0, busy: false, again: false };
+
+  function newId(t) { return PERSON + '-' + t.toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
+  function legacyId(a) { return PERSON + '-' + a.t + '-' + a.s + '-' + a.v; }
   function addAttempt(s, v, c, n) {
     var o = load();
-    o.attempts.push({ s: s, v: v, t: Date.now(), c: c, n: n });
+    var t = Date.now();
+    o.attempts.push({ id: newId(t), p: PERSON, s: s, v: v, t: t, c: c, n: n });
     save(o);
+  }
+  function syncText() {
+    if (sync.state === 'local') return 'Resultaten sparas bara på den här enheten.';
+    if (sync.state === 'ok') return 'Synkad med servern ' + fmtTime(sync.at) + '.';
+    if (sync.state === 'offline') return 'Ingen kontakt med servern just nu. Resultaten sparas på enheten och skickas senare.';
+    return 'Synkar med servern…';
+  }
+  function showSync() {
+    var el = document.getElementById('syncst');
+    if (el) el.textContent = syncText();
+  }
+  function rerenderIfIdle() {
+    var v = app.getAttribute('data-view');
+    var y = window.scrollY;
+    if (v === 'home') home();
+    else if (v === 'history') history(app.getAttribute('data-filter') || null);
+    else return;
+    window.scrollTo(0, y);
+  }
+  function req(url, opt) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 8000) : null;
+    opt = opt || {};
+    if (ctl) opt.signal = ctl.signal;
+    return fetch(url, opt).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }, function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+  function syncNow() {
+    if (!API || typeof fetch !== 'function') return;
+    if (sync.busy) { sync.again = true; return; }
+    sync.busy = true; sync.again = false; sync.state = 'idle'; showSync();
+
+    var o = load();
+    o.attempts.forEach(function (a) { if (!a.id) a.id = legacyId(a); a.p = PERSON; });
+    save(o);
+    var pending = o.attempts.filter(function (a) { return !a.ok; });
+    var batch = pending.slice(0, 200);
+    var more = pending.length > batch.length;
+    var sent = {};
+    batch.forEach(function (a) { sent[a.id] = 1; });
+
+    var post = batch.length
+      ? req(API + '/api/attempts', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(batch.map(function (a) { return { id: a.id, p: PERSON, s: a.s, v: a.v, t: a.t, c: a.c, n: a.n }; }))
+        })
+      : Promise.resolve();
+
+    post.then(function () { return req(API + '/api/attempts?person=' + encodeURIComponent(PERSON)); })
+      .then(function (j) {
+        var cur = load(), byId = {}, before = cur.attempts.length;
+        cur.attempts.forEach(function (a) { byId[a.id] = a; if (sent[a.id]) a.ok = true; });
+        (j.attempts || []).forEach(function (r) {
+          if (byId[r.id]) { byId[r.id].ok = true; return; }
+          cur.attempts.push({ id: r.id, p: r.p, s: r.s, v: r.v, t: r.t, c: r.c, n: r.n, ok: true });
+        });
+        cur.attempts.sort(function (a, b) { return a.t - b.t; });
+        save(cur);
+        sync.state = 'ok'; sync.at = Date.now(); sync.busy = false;
+        showSync();
+        if (cur.attempts.length !== before) rerenderIfIdle();
+        if (more || sync.again) syncNow();
+      })
+      .catch(function () { sync.state = 'offline'; sync.busy = false; showSync(); });
   }
 
   /* ---------- hjälpfunktioner ---------- */
@@ -68,6 +144,7 @@
     window.scrollTo(0, 0);
     var att = load().attempts;
     app.innerHTML = '';
+    app.setAttribute('data-view', 'home');
     var total = att.length;
     var avgAll = avgLast(att, 30);
     var done = {};
@@ -75,6 +152,7 @@
 
     app.appendChild(h('h1', { text: 'Tims plugg' }));
     app.appendChild(h('p', { class: 'sub', text: 'Årskurs 8, vårterminen. Välj ämne, öva och följ hur det går.' }));
+    app.appendChild(h('p', { class: 'note', id: 'syncst', style: 'margin:-10px 0 14px', text: syncText() }));
 
     app.appendChild(h('div', { class: 'summary' }, [
       h('div', { class: 'stat' }, [h('b', { text: String(total) }), h('span', { text: 'genomförda quiz' })]),
@@ -103,7 +181,9 @@
       h('button', { class: 'btn sec', text: 'Kopiera resultat', onclick: exportView }),
       h('button', { class: 'btn ghost', text: 'Nollställ', onclick: resetAll })
     ]));
-    app.appendChild(h('p', { class: 'note', text: 'Resultaten sparas i den här webbläsaren på den här enheten. Rensar du webbläsardata försvinner de.' }));
+    app.appendChild(h('p', { class: 'note', text: API
+      ? 'Resultaten sparas på servern och syns på alla enheter. En kopia ligger också i den här webbläsaren.'
+      : 'Resultaten sparas i den här webbläsaren på den här enheten. Rensar du webbläsardata försvinner de.' }));
   }
 
   function subjectCard(s, att) {
@@ -183,6 +263,7 @@
   function question() {
     window.scrollTo(0, 0);
     app.innerHTML = '';
+    app.setAttribute('data-view', 'quiz');
     var q = S.qs[S.i];
     S.answered = false;
     app.appendChild(h('div', { class: 'top' }, [
@@ -223,9 +304,10 @@
   }
   function finish() {
     window.scrollTo(0, 0);
-    if (!S.retry) addAttempt(S.subject.id, S.variant, S.correct, S.qs.length);
+    if (!S.retry) { addAttempt(S.subject.id, S.variant, S.correct, S.qs.length); syncNow(); }
     var p = Math.round(100 * S.correct / S.qs.length);
     app.innerHTML = '';
+    app.setAttribute('data-view', 'result');
     app.appendChild(h('h1', { text: title() }));
     app.appendChild(h('div', { class: 'res' }, [
       h('div', { class: 'big ' + cls(p), text: S.correct + ' / ' + S.qs.length }),
@@ -259,14 +341,18 @@
   }
   function history(filter) {
     window.scrollTo(0, 0);
+    syncNow();
     var att = load().attempts;
     app.innerHTML = '';
+    app.setAttribute('data-view', 'history');
+    app.setAttribute('data-filter', filter || '');
     app.appendChild(h('div', { class: 'top' }, [
       h('button', { class: 'btn ghost', text: 'Tillbaka', onclick: home }),
       h('span', { class: 'qcount', text: att.length + ' försök totalt' })
     ]));
     app.appendChild(h('h1', { text: 'Historik' }));
     app.appendChild(h('p', { class: 'sub', text: 'Varje genomfört quiz med dag, tid och resultat. Nyast överst.' }));
+    app.appendChild(h('p', { class: 'note', id: 'syncst', style: 'margin:-10px 0 14px', text: syncText() }));
 
     var chips = h('div', { class: 'row', style: 'margin-bottom:14px' });
     chips.appendChild(h('button', { class: 'btn ' + (filter === null ? '' : 'sec'), text: 'Alla', onclick: function () { history(null); } }));
@@ -330,6 +416,7 @@
     var ta = h('textarea', { readonly: 'readonly' });
     ta.value = text;
     app.innerHTML = '';
+    app.setAttribute('data-view', 'export');
     app.appendChild(h('h1', { text: 'Resultat' }));
     app.appendChild(h('p', { class: 'sub', text: 'Markera och kopiera, eller tryck på knappen.' }));
     app.appendChild(ta);
@@ -342,8 +429,14 @@
     ]));
   }
   function resetAll() {
-    if (confirm('Radera alla sparade resultat på den här enheten?')) { save({ v: 1, attempts: [] }); open = null; home(); }
+    var msg = API
+      ? 'Rensa den här enhetens kopia? Resultaten finns kvar på servern och hämtas igen.'
+      : 'Radera alla sparade resultat på den här enheten?';
+    if (confirm(msg)) { save({ v: 1, attempts: [] }); open = null; home(); syncNow(); }
   }
 
   home();
+  syncNow();
+  window.addEventListener('online', syncNow);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) syncNow(); });
 })();
