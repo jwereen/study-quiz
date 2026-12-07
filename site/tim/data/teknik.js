@@ -27,28 +27,28 @@ window.QUIZDATA.teknik = {
       ['Vad är friktion bra för på en cykel?', 'Att bromsarna kan stoppa hjulet', 'Att cykeln går snabbare', 'Att kedjan glider fritt', 'Att däcken blir mjuka', 'Friktion mellan broms och fälg bromsar.']
     ]},
     { namn: 'Elektronik och programmering', beskr: 'Kretsar, sensorer, binära tal, algoritmer', f: [
-      ['Vad behövs för att en elektrisk krets ska fungera?', 'Strömkälla, ledning och sluten krets', 'Bara en lampa', 'Bara ett batteri', 'En öppen krets', 'Strömmen måste kunna gå ett helt varv.'],
-      ['Vad gör en LED-lampa?', 'Lyser när ström passerar åt rätt håll', 'Lagrar energi', 'Mäter temperatur', 'Skapar ljud', 'Ett motstånd behövs för att skydda LED:n.'],
-      ['Vad är en sensor?', 'En komponent som känner av något i omgivningen', 'En motor', 'Ett batteri', 'En lampa', 'Exempel: ljus-, temperatur- och rörelsesensor.'],
-      ['Vad är en aktuator?', 'En komponent som utför en handling, till exempel en motor', 'En komponent som mäter', 'En batterityp', 'En ledning', 'Aktuatorer styr rörelse eller ljud.'],
-      ['Vad är ett styrsystem med återkoppling?', 'Systemet använder mätvärden för att justera sitt agerande', 'Systemet gör alltid samma sak', 'Systemet har inga sensorer', 'Systemet är manuellt', 'Termostaten är ett exempel.'],
-      ['Vad är binärt talsystem?', 'Ett talsystem med bara siffrorna 0 och 1', 'Ett system med tio siffror', 'Ett system med bokstäver', 'Ett system med romerska siffror', 'Datorer arbetar binärt.'],
+      ['Vad behövs för att en elektrisk krets ska fungera?', 'Strömkälla, ledning och sluten krets', 'Bara en lampa som sitter fast på en vägg', 'Bara ett batteri som ligger i en låda', 'En öppen krets där strömmen kan vandra fritt', 'Strömmen måste kunna gå ett helt varv.'],
+      ['Vad gör en LED-lampa?', 'Lyser när ström passerar åt rätt håll', 'Lagrar energi som den sedan släpper ut som ljus', 'Mäter temperaturen i rummet där den sitter fast', 'Skapar ljud när man trycker på en knapp', 'Ett motstånd behövs för att skydda LED:n.'],
+      ['Vad är en sensor?', 'En komponent som känner av något i omgivningen', 'En motor som får ett hjul eller en axel att snurra', 'Ett batteri som lagrar elektrisk energi i en krets', 'En lampa som lyser när ström går genom den', 'Exempel: ljus-, temperatur- och rörelsesensor.'],
+      ['Vad är en aktuator?', 'En komponent som utför en handling, till exempel en motor', 'En komponent som mäter temperatur, ljus eller avstånd', 'En batterityp som används i små elektroniska prylar', 'En ledning som leder ström mellan olika delar', 'Aktuatorer styr rörelse eller ljud.'],
+      ['Vad är ett styrsystem med återkoppling?', 'Systemet använder mätvärden för att justera sitt agerande', 'Systemet gör alltid precis samma sak utan hänsyn', 'Systemet saknar sensorer och mäter aldrig något', 'Systemet styrs helt för hand av en person', 'Termostaten är ett exempel.'],
+      ['Vad är binärt talsystem?', 'Ett talsystem med bara siffrorna 0 och 1', 'Ett system med tio siffror som vi använder dagligen', 'Ett system som bygger på bokstäver från A till Ö', 'Ett system som använder romerska siffror som I och V', 'Datorer arbetar binärt.'],
       ['Vad är det binära talet 101 i vårt vanliga talsystem?', '5', '3', '7', '101', '1·4 + 0·2 + 1·1 = 5.'],
       ['Vad är det binära talet 1010 i vårt vanliga talsystem?', '10', '12', '8', '1010', '1·8 + 0·4 + 1·2 + 0·1 = 10.'],
-      ['Vad är en algoritm?', 'En stegvis instruktion för att lösa ett problem', 'Ett datorprogramspråk', 'En komponent', 'En virus', 'Recept är ett vardagligt exempel.'],
-      ['Vad gör en loop (upprepning) i ett program?', 'Upprepar instruktioner flera gånger', 'Stoppar programmet', 'Raderar variabler', 'Skapar felmeddelanden', 'Loopar sparar kod och tid.']
+      ['Vad är en algoritm?', 'En stegvis instruktion för att lösa ett problem', 'Ett datorprogramspråk som man skriver kod i', 'En komponent som sitter på ett kretskort', 'Ett virus som kan skada datorer och telefoner', 'Recept är ett vardagligt exempel.'],
+      ['Vad gör en loop (upprepning) i ett program?', 'Upprepar instruktioner flera gånger', 'Stoppar programmet så att det inte går att köra', 'Raderar alla variabler som man har skapat tidigare', 'Skapar felmeddelanden varje gång man kör koden', 'Loopar sparar kod och tid.']
     ]},
     { namn: 'Teknik och hållbarhet', beskr: 'Material, livscykel, återvinning, teknikutveckling', f: [
-      ['Vad är livscykelanalys?', 'En bedömning av en produkts miljöpåverkan från tillverkning till avfall', 'En lagbok', 'Ett sätt att sälja', 'En ritning', 'Man räknar in råvaror, tillverkning, användning och avfall.'],
+      ['Vad är livscykelanalys?', 'En bedömning av en produkts miljöpåverkan från tillverkning till avfall', 'En lagbok som beskriver regler för tillverkning', 'Ett sätt att sälja produkter till fler kunder', 'En ritning som visar hur en produkt är uppbyggd', 'Man räknar in råvaror, tillverkning, användning och avfall.'],
       ['Vilket material är förnybart?', 'Trä', 'Olja', 'Kol', 'Naturgas', 'Trä kan växa upp igen. Fossila material tar slut.'],
-      ['Vad menas med att material kan återvinnas?', 'Att det kan användas igen som råvara', 'Att det kan slängas', 'Att det är billigt', 'Att det är gammalt', 'Metall och glas kan återvinnas många gånger.'],
-      ['Vilket är en fördel med att reparera istället för att köpa nytt?', 'Mindre avfall och resursbesparing', 'Mer plast', 'Högre kostnad', 'Mindre utbud', 'Reparation förlänger livslängden.'],
-      ['Vad är en teknisk lösning?', 'Ett sätt att lösa ett praktiskt problem', 'Ett kemiskt ämne', 'En konstform', 'Ett gammalt verktyg', 'Teknik handlar om att lösa behov.'],
-      ['Vad är en prototyp?', 'En första modell som testas', 'En färdig slutprodukt', 'En reklamfilm', 'En manual', 'Prototyper hjälper att hitta fel tidigt.'],
-      ['Vad är en ritning?', 'En bild som visar hur något är uppbyggt med mått', 'En lista med priser', 'En text om en produkt', 'En film', 'Måttsatta ritningar används vid tillverkning.'],
-      ['Vilken uppfinning förändrade informationsspridning kraftigt på 1400-talet?', 'Boktryckarkonsten', 'Telefonen', 'Ångmaskinen', 'Radion', 'Gutenbergs tryckpress gjorde böcker billigare.'],
-      ['Vad menas med energieffektiv teknik?', 'Teknik som utnyttjar energi på ett bra sätt', 'Teknik som använder mycket energi', 'Teknik utan el', 'Teknik som är dyr', 'LED-lampor är ett exempel.'],
-      ['Vad är ett exempel på cirkulär ekonomi?', 'Material återanvänds och återvinns i stället för att slängas', 'Man tillverkar och slänger direkt', 'Man köper bara nytt', 'Man bränner allt avfall', 'Målet är att minska resursanvändning och avfall.']
+      ['Vad menas med att material kan återvinnas?', 'Att det kan användas igen som råvara', 'Att det kan slängas i soporna utan att skada miljön', 'Att det är billigt att köpa i butiken', 'Att det är gammalt och inte längre används', 'Metall och glas kan återvinnas många gånger.'],
+      ['Vilket är en fördel med att reparera istället för att köpa nytt?', 'Mindre avfall och resursbesparing', 'Mer plast i naturen och fler nya förpackningar', 'Högre kostnad för både tillverkare och köpare', 'Mindre utbud av varor i butiker och på nätet', 'Reparation förlänger livslängden.'],
+      ['Vad är en teknisk lösning?', 'Ett sätt att lösa ett praktiskt problem', 'Ett kemiskt ämne som används i laboratorier', 'En konstform som visas upp på muséer och gallerier', 'Ett gammalt verktyg som numera inte används', 'Teknik handlar om att lösa behov.'],
+      ['Vad är en prototyp?', 'En första modell som testas', 'En färdig slutprodukt som säljs i butik', 'En reklamfilm som visas på tv och nätet', 'En manual som förklarar hur man använder något', 'Prototyper hjälper att hitta fel tidigt.'],
+      ['Vad är en ritning?', 'En bild som visar hur något är uppbyggt med mått', 'En lista med priser som en butik har på sina varor', 'En text som beskriver hur en produkt säljs', 'En film som visar hur en produkt tillverkas', 'Måttsatta ritningar används vid tillverkning.'],
+      ['Vilken uppfinning förändrade informationsspridning kraftigt på 1400-talet?', 'Boktryckarkonsten', 'Telefonen som gjorde det möjligt att tala på distans', 'Ångmaskinen som drev fabriker och tåg', 'Radion som spred nyheter till många hem', 'Gutenbergs tryckpress gjorde böcker billigare.'],
+      ['Vad menas med energieffektiv teknik?', 'Teknik som utnyttjar energi på ett bra sätt', 'Teknik som använder mycket energi för att fungera', 'Teknik som fungerar utan någon form av el', 'Teknik som är dyr att köpa men billig att äga', 'LED-lampor är ett exempel.'],
+      ['Vad är ett exempel på cirkulär ekonomi?', 'Material återanvänds och återvinns i stället för att slängas', 'Man tillverkar en vara och slänger den direkt', 'Man köper bara nya varor och slänger de gamla', 'Man bränner allt avfall för att få värme', 'Målet är att minska resursanvändning och avfall.']
     ]}
   ]
 };

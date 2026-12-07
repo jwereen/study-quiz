@@ -135,7 +135,7 @@
       ['Varför förändras språket över tid?', 'Nya ord och uttryck behövs och språkbruk förändras', 'För att folk glömmer ord och regler med tiden', 'För att regeringen bestämmer vilka ord som ska finnas', 'För att nya böcker byter ut de gamla', 'Språk är levande.']
     ] },
     { namn: 'Argumentation och retorik', beskr: 'Tes, argument, motargument, ethos, pathos, logos', niva: 'A', f: [
-      ['Vad är en tes?', 'Det påstående som skribenten vill bevisa', 'Ett avslut som sammanfattar alla argument i texten', 'En fråga som ställs till läsaren i början', 'Ett exempel som visar hur något fungerar', 'Tesen är textens huvudpåstående.'],
+      ['Vad är en tes?', 'Det påstående som skribenten vill bevisa', 'Ett argument som stöder ett annat påstående', 'En slutsats som man drar sist i en text', 'En fråga som man ställer till läsaren i början', 'Tesen är textens huvudpåstående.'],
       ['Vad är ett argument?', 'Ett skäl som stöder tesen', 'En åsikt som framförs utan några som helst skäl', 'En fråga som ställs för att få fram svar', 'Ett skäl som talar emot den tes som framförs', 'Argument ger underlag.'],
       ['Vad är ett motargument?', 'Ett skäl som talar emot tesen', 'Ett skäl som stöder den tes som skribenten har', 'En fråga som skribenten ställer till läsaren', 'En slutsats som sammanfattar hela texten', 'Bemöts ofta i texten.'],
       ['Vad menas med ethos?', 'Avsändarens trovärdighet', 'Appell till känslor', 'Logik och fakta', 'Överdrift', 'Ethos handlar om vem som talar.'],

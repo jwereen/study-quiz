@@ -28,15 +28,15 @@ window.QUIZDATA.svenska = {
     ]},
     { namn: 'Texter och berättande', beskr: 'Texttyper, berättare, stilfigurer, fakta/åsikt', f: [
       ['Vilken texttyp försöker övertyga läsaren om en åsikt?', 'Argumenterande text', 'Berättande text', 'Beskrivande text', 'Instruerande text', 'Argumenterande texter har tes, argument och slutsats.'],
-      ['Vad är en tes?', 'Ett påstående som man vill bevisa', 'Ett argument', 'En slutsats', 'En fråga', 'Tesen följs av argument.'],
+      ['Vad är en tes?', 'Ett påstående som man vill bevisa', 'Ett argument som stöder ett annat påstående', 'En slutsats som man drar sist i en text', 'En fråga som man ställer till läsaren i början', 'Tesen följs av argument.'],
       ['Vad kallas det när berättaren är med i handlingen och säger "jag"?', 'Jag-berättare', 'Allvetande berättare', 'Objektiv berättare', 'Författare', 'Jag-berättaren ser bara sin egen sida.'],
-      ['Vad är en metafor?', 'En bild där något beskrivs som något annat utan "som"', 'En jämförelse med "som"', 'Ett rim', 'Ett ordspråk', 'Exempel: "Han är ett lejon." Liknelse: "Han är stark som ett lejon."'],
+      ['Vad är en metafor?', 'En bild där något beskrivs som något annat utan "som"', 'En jämförelse som görs med hjälp av ordet som', 'Ett rim som slutar med samma ljud på raderna', 'Ett ordspråk som många människor känner till', 'Exempel: "Han är ett lejon." Liknelse: "Han är stark som ett lejon."'],
       ['Vilken är en liknelse?', 'Hon sprang som vinden.', 'Hon är en stjärna.', 'Vinden viskade.', 'Tiden är pengar.', 'Liknelser använder "som" eller "liksom".'],
-      ['Vad är personifikation?', 'Att ge föremål mänskliga egenskaper', 'Att upprepa första bokstaven', 'Att överdriva', 'Att rimma', 'Exempel: "Solen log mot oss."'],
-      ['Vad är alliteration?', 'Samma begynnelsebokstav i flera ord', 'Samma slutljud', 'Ett jämförande uttryck', 'En motsats', 'Exempel: "Kalla kyliga kvällen".'],
-      ['Vilken är en fråga om fakta?', 'Hur många invånare har Falkenberg?', 'Är Falkenberg en fin stad?', 'Vilken stad är bäst?', 'Borde Falkenberg växa?', 'Fakta kan kontrolleras. Åsikter kan inte bevisas.'],
-      ['Vad är en miljöbeskrivning i en novell?', 'Beskrivning av plats och tid där handlingen sker', 'Beskrivning av en person', 'Beskrivning av en tanke', 'Beskrivning av ett problem', 'Miljön skapar stämning.'],
-      ['Vad är tema i en berättelse?', 'Det bakomliggande budskapet eller huvudämnet', 'Antalet kapitel', 'Författarens namn', 'Bokens omslag', 'Tema kan vara vänskap, mod eller rättvisa.']
+      ['Vad är personifikation?', 'Att ge föremål mänskliga egenskaper', 'Att upprepa första bokstaven i flera ord efter varandra', 'Att överdriva något för att göra det tydligare', 'Att rimma slutet på två rader i en dikt', 'Exempel: "Solen log mot oss."'],
+      ['Vad är alliteration?', 'Samma begynnelsebokstav i flera ord', 'Samma slutljud i flera ord som står efter varandra', 'Ett jämförande uttryck som använder ordet som', 'En motsats som ställs mot något annat i texten', 'Exempel: "Kalla kyliga kvällen".'],
+      ['Vilken är en fråga om fakta?', 'Hur många invånare har Falkenberg?', 'Är Falkenberg en trevlig stad att bo i?', 'Vilken stad i Sverige är allra bäst att besöka?', 'Borde Falkenberg växa och få många fler invånare?', 'Fakta kan kontrolleras. Åsikter kan inte bevisas.'],
+      ['Vad är en miljöbeskrivning i en novell?', 'Beskrivning av plats och tid där handlingen sker', 'Beskrivning av en person och hur hon eller han ser ut', 'Beskrivning av en tanke som en person har i huvudet', 'Beskrivning av ett problem som en person ska lösa', 'Miljön skapar stämning.'],
+      ['Vad är tema i en berättelse?', 'Det bakomliggande budskapet eller huvudämnet', 'Antalet kapitel som finns i hela boken', 'Författarens namn och var hon eller han är född', 'Bokens omslag och hur det ser ut på framsidan', 'Tema kan vara vänskap, mod eller rättvisa.']
     ]},
     { namn: 'Språk och stavning', beskr: 'Språkfamiljer, dialekter, minoritetsspråk, vanliga fel', f: [
       ['Vilka språk räknas som Sveriges nationella minoritetsspråk?', 'Samiska, finska, meänkieli, romani chib och jiddisch', 'Engelska, tyska och franska', 'Arabiska, spanska och polska', 'Norska, danska och isländska', 'De har skydd i svensk lag.'],
