@@ -5,7 +5,9 @@ set -euo pipefail
 
 APP_DIR=/opt/quiz-api
 DATA_DIR=/var/lib/quiz-api
-ORIGINS="${ALLOWED_ORIGINS:-https://jwereen.github.io}"
+ORIGINS="${ALLOWED_ORIGINS:-}"
+SITE_DIR=/var/www/quiz
+SITE_TGZ=/tmp/quiz-site.tgz
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
@@ -63,12 +65,36 @@ PrivateTmp=true
 WantedBy=multi-user.target
 UNIT
 
+# Sajten (HTML/JS) läggs ut från /tmp/quiz-site.tgz om den finns. Hela mappen byts ut på en gång.
+if [ -f "$SITE_TGZ" ]; then
+  rm -rf "$SITE_DIR.new" "$SITE_DIR.old"
+  mkdir -p "$SITE_DIR.new"
+  tar -xzf "$SITE_TGZ" -C "$SITE_DIR.new"
+  chmod -R a+rX "$SITE_DIR.new"
+  [ -d "$SITE_DIR" ] && mv "$SITE_DIR" "$SITE_DIR.old"
+  mv "$SITE_DIR.new" "$SITE_DIR"
+  rm -rf "$SITE_DIR.old" "$SITE_TGZ"
+fi
+mkdir -p "$SITE_DIR"
+
 cat >/etc/caddy/Caddyfile <<CADDY
 $HOSTNAME_FQDN {
     encode gzip
-    reverse_proxy 127.0.0.1:3000
+
+    handle /api/* {
+        reverse_proxy 127.0.0.1:3000
+    }
+    handle /health {
+        reverse_proxy 127.0.0.1:3000
+    }
+    handle {
+        root * $SITE_DIR
+        header Cache-Control "no-cache"
+        file_server
+    }
 }
 CADDY
+caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 
 systemctl daemon-reload
 systemctl enable --now quiz-api >/dev/null 2>&1

@@ -1,6 +1,7 @@
 name: Deploy quiz-API
 
-# Körs bara när servern ändras på main, eller manuellt från fliken Actions.
+# Publicerar både sidorna (site/) och API:et (server/) på VPS:en.
+# Körs när något av dem ändras på main, eller manuellt från fliken Actions.
 # Kräver tre secrets i repot (Settings -> Secrets and variables -> Actions):
 #   DEPLOY_HOST     VPS:ens IP-adress
 #   DEPLOY_SSH_KEY  privat SSH-nyckel som endast används för den här servern
@@ -10,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'server/**'
+      - 'site/**'
       - '.github/workflows/deploy-api.yml'
   workflow_dispatch:
 
@@ -50,6 +52,8 @@ jobs:
           else
             tar -C server -cz . | ssh -i ~/.ssh/id_deploy "$U@$DEPLOY_HOST" 'sudo mkdir -p /opt/quiz-api && sudo tar -xz -C /opt/quiz-api'
           fi
+          # Sidorna (site/) skickas som ett paket som bootstrap.sh packar upp och byter in
+          tar -C site -cz . | ssh -i ~/.ssh/id_deploy "$U@$DEPLOY_HOST" 'cat > /tmp/quiz-site.tgz'
 
       - name: Installera och starta
         env:
@@ -67,7 +71,12 @@ jobs:
         run: |
           H="$(echo "$DEPLOY_HOST" | tr . -).sslip.io"
           for i in $(seq 1 12); do
-            if curl -fsS "https://$H/health"; then echo; echo "OK: https://$H"; exit 0; fi
+            if curl -fsS "https://$H/health" && curl -fsS "https://$H/" | grep -q "Provquiz" \
+               && curl -fsS "https://$H/tim/" | grep -q "Tims plugg" \
+               && curl -fsS "https://$H/geografi/" | grep -q "Geografi" \
+               && curl -fsS "https://$H/api/attempts?person=tim" | grep -q attempts; then
+              echo; echo "OK: https://$H"; exit 0
+            fi
             echo "väntar på certifikat ($i)..."; sleep 10
           done
           echo "Röktestet misslyckades"; exit 1

@@ -5,14 +5,12 @@
 Ämnen: Biologi, Engelska, Fysik, Geografi, Hem- och konsumentkunskap, Historia, Kemi, Matematik, Tyska, Religionskunskap, Samhällskunskap, Svenska, Teknik.
 
 ## Hur resultaten sparas
-Resultaten sparas i webbläsarens localStorage på enheten Tim använder (`timquiz.v1`). Översikten visar snitt av de fem senaste försöken per ämne och pekar ut svagaste ämnet. Knappen "Kopiera resultat" ger en textsammanfattning som kan skickas vidare. Rensas webbläsardata försvinner resultaten, och de följer inte med mellan enheter.
+Varje försök sparas på servern (API:et under `/api`) och som en kopia i webbläsarens localStorage (`timquiz.v1`). Historiken är därför densamma på alla enheter. Om servern inte svarar sparas resultatet lokalt och skickas senare. Översikten visar snitt av de fem senaste försöken per ämne och pekar ut svagaste ämnet. Knappen "Historik" visar alla försök med dag och tid, och "Kopiera resultat" ger en textsammanfattning.
 
-## Publicera på GitLab Pages
-1. Skapa ett projekt i GitLab och pusha innehållet i den här mappen till `main`.
-2. `.gitlab-ci.yml` bygger sajten automatiskt. Adressen visas under Deploy → Pages.
-3. Pages är publik som standard. Sätt projektets Pages-åtkomst efter behov under Settings → General → Visibility.
+## Publicering
+Sidorna ligger i `site/` och deployas till servern av GitHub Actions (`.github/workflows/deploy-api.yml`). Se `server/README.md`.
 
-Ingen byggprocess behövs. Sajten är statiska filer och kan också öppnas direkt genom att dubbelklicka på `index.html`.
+Sajten är statiska filer. Öppnas den direkt som en lokal fil (dubbelklick på `index.html`) fungerar den, men då sparas resultaten bara i webbläsaren.
 
 ## Lägga till eller ändra frågor
 Frågorna ligger i `data/<ämne>.js`. Varje fråga är en rad:

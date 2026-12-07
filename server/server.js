@@ -14,7 +14,8 @@ const path = require('path');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
 const DATA = process.env.DATA_FILE || '/var/lib/quiz-api/attempts.jsonl';
-const ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://jwereen.github.io').split(',').map(function (s) { return s.trim(); });
+// Sajten och API:et ligger på samma adress, så CORS behövs normalt inte. Lista ev. extra origins här.
+const ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
 const PEOPLE = new Set(['adam', 'tim']);
 const MAX_BODY = 64 * 1024;
 const MIN_T = 1700000000000; // nov 2023
