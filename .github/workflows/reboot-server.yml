@@ -1,0 +1,45 @@
+name: Starta om servern
+
+# Manuell: startar om VPS:en och väntar tills sajten svarar igen.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reboot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Förbered SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -T 10 -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+
+      - name: Starta om
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          U="${DEPLOY_USER:-root}"
+          S=""; [ "$U" != "root" ] && S="sudo"
+          ssh -i ~/.ssh/id_deploy "$U@$DEPLOY_HOST" "$S systemd-run --on-active=3 $S /sbin/reboot" || true
+          sleep 20
+
+      - name: Vänta på att sajten är uppe igen
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          H="$(echo "$DEPLOY_HOST" | tr . -).sslip.io"
+          for i in $(seq 1 30); do
+            if curl -fsS "https://$H/health" && curl -fsS "https://$H/tim/" | grep -q "Tims plugg"; then echo; echo "Uppe: https://$H"; break; fi
+            echo "väntar ($i)..."; sleep 10
+          done
+          U="${DEPLOY_USER:-root}"; S=""; [ "$U" != "root" ] && S="sudo"
+          ssh -i ~/.ssh/id_deploy "$U@$DEPLOY_HOST" "uname -r; uptime -p; $S ufw status | head -3; ls /var/run/reboot-required 2>&1 || echo 'Ingen omstart krävs'"
