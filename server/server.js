@@ -37,7 +37,7 @@ function clean(b) {
   if (typeof b.id !== 'string' || !/^[\w.-]{6,80}$/.test(b.id)) return null;
   if (!PEOPLE.has(b.p)) return null;
   if (typeof b.s !== 'string' || !/^[a-z0-9]{2,20}$/.test(b.s)) return null;
-  if (!(b.v === 'mix' || isInt(b.v, 0, 9))) return null;
+  if (!(b.v === 'mix' || isInt(b.v, 0, 99))) return null;
   if (!isInt(b.t, MIN_T, Date.now() + 86400000)) return null;
   if (!isInt(b.n, 1, 60) || !isInt(b.c, 0, b.n)) return null;
   return { id: b.id, p: b.p, s: b.s, v: b.v, t: b.t, c: b.c, n: b.n };

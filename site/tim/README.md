@@ -23,3 +23,10 @@ Det rätta svaret står alltid först. Appen blandar ordningen. Håll antalet fr
 
 ## Obs
 Innehållet är allmänt och följer kursplanen (Lgr22) för åk 7–9. Det är inte anpassat efter Vesterhavsskolans planering eller Tims prov. Be gärna lärarna titta på ett par frågor i de ämnen som är viktigast.
+
+## Delar, delmål och nivåer
+
+Varje ämne består av Delar (`varianter` i `data/<ämne>.js`, med tillägg i `-b.js`/`-c.js`).
+Biologi, fysik, kemi och samhällskunskap har 17 Delar vardera, indelade i E, C och A.
+En Del är klar vid minst 80 % rätt. Stjärnor: 60 / 80 / 90 %. Veckomål: 4 övningsdagar.
+Frågetyper: `mc` (flerval), `QM` (flera rätt), `QP` (matchning). Kör `node tools/validate.js` efter ändringar i frågorna.
