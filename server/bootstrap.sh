@@ -102,6 +102,28 @@ systemctl restart quiz-api
 systemctl enable --now caddy >/dev/null 2>&1
 systemctl reload caddy || systemctl restart caddy
 
+# --- Systemuppdatering och lokal brandvägg --------------------------------
+# Installerar alla tillgängliga uppdateringar och slår på automatiska säkerhetsuppdateringar.
+# Servern startas inte om av skriptet; behövs omstart skrivs det ut längst ned.
+apt-get upgrade -y -qq -o Dpkg::Options::=--force-confold
+apt-get install -y -qq ufw unattended-upgrades
+systemctl enable --now unattended-upgrades >/dev/null 2>&1 || true
+
+# SSH-porten läses av från sshd så att man aldrig låser ut sig (standard 22)
+SSH_PORTS="$(sshd -T 2>/dev/null | awk '$1=="port"{print $2}' | sort -u)"
+[ -n "$SSH_PORTS" ] || SSH_PORTS=22
+ufw --force reset >/dev/null
+ufw default deny incoming >/dev/null
+ufw default allow outgoing >/dev/null
+for P in $SSH_PORTS; do ufw allow "$P/tcp" >/dev/null; done
+ufw allow 80/tcp >/dev/null      # Caddy: certifikat och omdirigering till https
+ufw allow 443/tcp >/dev/null     # Caddy: sajt och API via https
+ufw allow 443/udp >/dev/null     # Caddy: HTTP/3
+ufw --force enable >/dev/null
+echo "== Brandvägg =="; ufw status verbose
+echo "== Lyssnande portar =="; ss -tulpn | awk 'NR==1 || /LISTEN|UNCONN/'
+[ -f /var/run/reboot-required ] && echo "OBS: servern behöver startas om (reboot-required)" || echo "Ingen omstart krävs"
+
 # Vänta på att API:et svarar lokalt
 for i in $(seq 1 15); do
   if curl -fsS http://127.0.0.1:3000/health >/dev/null 2>&1; then
