@@ -8,6 +8,7 @@ DATA_DIR=/var/lib/quiz-api
 ORIGINS="${ALLOWED_ORIGINS:-}"
 SITE_DIR=/var/www/quiz
 SITE_TGZ=/tmp/quiz-site.tgz
+REDIRECT_URL="${REDIRECT_URL:-https://stegolo.com/}"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
@@ -88,9 +89,9 @@ $HOSTNAME_FQDN {
         reverse_proxy 127.0.0.1:3000
     }
     handle {
-        root * $SITE_DIR
-        header Cache-Control "no-cache"
-        file_server
+        # Sidorna har flyttat: skicka alla besökare vidare. API:et ovan lämnas orört
+        # så att äldre bokmärken och sparad historik inte slutar fungera.
+        redir $REDIRECT_URL 302
     }
 }
 CADDY

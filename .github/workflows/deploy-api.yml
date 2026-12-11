@@ -71,10 +71,9 @@ jobs:
         run: |
           H="$(echo "$DEPLOY_HOST" | tr . -).sslip.io"
           for i in $(seq 1 12); do
-            if curl -fsS "https://$H/health" && curl -fsS "https://$H/" | grep -q "Provquiz" \
-               && curl -fsS "https://$H/tim/" | grep -q "Tims plugg" \
-               && curl -fsS "https://$H/geografi/" | grep -q "Geografi" \
-               && curl -fsS "https://$H/api/attempts?person=tim" | grep -q attempts; then
+            if curl -fsS "https://$H/health" \
+               && curl -fsS "https://$H/api/attempts?person=tim" | grep -q attempts \
+               && curl -sI "https://$H/tim/" | grep -qi "^location: https://stegolo.com"; then
               echo; echo "OK: https://$H"; exit 0
             fi
             echo "väntar på certifikat ($i)..."; sleep 10
